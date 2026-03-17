@@ -1,0 +1,50 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:school_erp_test;DB_CLOSE_DELAY=-1;MODE=MySQL;NON_KEYWORDS=VALUE
+    username: sa
+    password:
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    database-platform: org.hibernate.dialect.H2Dialect
+    show-sql: false
+  sql:
+    init:
+      mode: always
+  mail:
+    host: localhost
+    port: 2525
+    username: test@test.com
+    password: test
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: test-client-id
+            client-secret: test-secret
+
+jwt:
+  secret: 404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970
+  expiration-minutes: 15
+  refresh-expiration-days: 7
+
+razorpay:
+  key: rzp_test_key
+  secret: test_secret
+
+ai:
+  provider: gemini
+  gemini:
+    api-key: test-key
+    model: gemini-1.5-flash
+    base-url: http://localhost:8099/mock-gemini
+
+school:
+  name: Test School
+
+logging:
+  level:
+    com.schoolerp: WARN
+    org.springframework.security: WARN

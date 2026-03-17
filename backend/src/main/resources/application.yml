@@ -1,0 +1,117 @@
+spring:
+  application:
+    name: school-erp
+
+  datasource:
+    url: jdbc:mysql://${DB_HOST:localhost}:${DB_PORT:3306}/${DB_NAME:school_erp}?useSSL=false&serverTimezone=Asia/Kolkata&allowPublicKeyRetrieval=true
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:root}
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      maximum-pool-size: 20
+      minimum-idle: 5
+      connection-timeout: 30000
+
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.MySQLDialect
+        format_sql: true
+        default_batch_fetch_size: 20
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: ${GOOGLE_CLIENT_ID:your-google-client-id}
+            client-secret: ${GOOGLE_CLIENT_SECRET:your-google-client-secret}
+            scope: email,profile
+            redirect-uri: "{baseUrl}/api/auth/google/callback"
+
+  mail:
+    host: ${MAIL_HOST:smtp.gmail.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:school@gmail.com}
+    password: ${MAIL_PASSWORD:app-password}
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+
+  cache:
+    type: simple
+
+  servlet:
+    multipart:
+      max-file-size: 10MB
+      max-request-size: 20MB
+
+  async:
+    executor:
+      core-pool-size: 5
+      max-pool-size: 20
+      queue-capacity: 100
+
+jwt:
+  secret: ${JWT_SECRET:404E635266556A586E3272357538782F413F4428472B4B6250645367566B5970}
+  expiration-minutes: ${JWT_EXPIRY_MINUTES:480}
+  refresh-expiration-days: ${JWT_REFRESH_DAYS:7}
+
+razorpay:
+  key: ${RAZORPAY_KEY:rzp_test_your_key}
+  secret: ${RAZORPAY_SECRET:your_razorpay_secret}
+
+ai:
+  provider: ${AI_PROVIDER:gemini}
+  gemini:
+    api-key: ${GEMINI_API_KEY:your-gemini-api-key}
+    model: gemini-1.5-flash
+    base-url: https://generativelanguage.googleapis.com/v1beta
+  openai:
+    api-key: ${OPENAI_API_KEY:your-openai-api-key}
+    model: gpt-4o-mini
+    base-url: https://api.openai.com/v1
+
+attendance:
+  late-threshold-hour: 9
+  late-threshold-minute: 15
+  auto-absent-cron: "0 59 23 * * *"
+
+fees:
+  late-fee-percentage-per-month: 2.0
+  reminder-days-before-due: 3
+
+file:
+  upload-dir: ${FILE_UPLOAD_DIR:./uploads}
+
+school:
+  name: ${SCHOOL_NAME:St. Mary's School}
+  address: ${SCHOOL_ADDRESS:Mumbai, Maharashtra}
+
+server:
+  port: 8080
+  error:
+    include-message: always
+    include-binding-errors: always
+
+springdoc:
+  api-docs:
+    path: /api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+    tags-sorter: alpha
+  info:
+    title: School ERP API
+    version: 1.0.0
+
+logging:
+  level:
+    com.schoolerp: DEBUG
+    org.springframework.security: WARN
